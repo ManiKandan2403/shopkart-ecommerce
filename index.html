@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopKart | India's Premier Online Shopping Platform</title>
+    <meta name="description" content="ShopKart India - Modern e-commerce platform priced entirely in Indian Rupees (₹), 100% GST-compliant with pan-India delivery." />
+    
+    <!-- OpenGraph -->
+    <meta property="og:title" content="ShopKart | India's Premier Online Shopping Platform" />
+    <meta property="og:description" content="Shop authentic Indian tech, handloom fashion, tri-ply cookware, and organic Ayurveda in ₹ INR with GST tax invoices." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ShopKart India - Authentic E-Commerce in ₹ INR" />
+    <meta name="twitter:description" content="100% genuine products, pan-India fast shipping, and instant UPI & COD checkout." />
+
+    <!-- Theme & PWA -->
+    <meta name="theme-color" content="#FF6B00" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+
+    <!-- Google Fonts: Outfit & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" />
+
+    <!-- Schema.org JSON-LD Structured Data for E-Commerce & Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://shopkart.in/#organization",
+          "name": "ShopKart India",
+          "url": "https://shopkart.in",
+          "logo": "https://shopkart.in/icon.svg",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Plot 42, Outer Ring Road, Bellandur",
+            "addressLocality": "Bengaluru",
+            "addressRegion": "Karnataka",
+            "postalCode": "560103",
+            "addressCountry": "IN"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-80-4912-8000",
+            "contactType": "customer service",
+            "areaServed": "IN",
+            "availableLanguage": ["English", "Hindi"]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://shopkart.in/#website",
+          "url": "https://shopkart.in",
+          "name": "ShopKart India",
+          "description": "Indian e-commerce platform with ₹ INR pricing, GST compliance, and pan-India delivery.",
+          "publisher": {
+            "@id": "https://shopkart.in/#organization"
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://shopkart.in/?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="bg-neutral-50 text-neutral-900 antialiased font-sans selection:bg-orange-500 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "ShopKart",
+  "description": "Indian e-commerce platform with ₹ INR pricing, GST tax invoicing, Cloud SQL catalog, and Gemini shopping concierge",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
