@@ -49,12 +49,13 @@ export const Navbar: React.FC = () => {
   };
 
   const navCategories = [
-    { label: 'All Categories', slug: 'all' },
-    { label: 'Mobiles & Tech', slug: 'electronics' },
-    { label: 'Ethnic & Fashion', slug: 'fashion' },
+    { label: 'All Products', slug: 'all' },
+    { label: 'Echo & Alexa', slug: 'amazon-devices' },
+    { label: 'Amazon Basics', slug: 'amazon-basics' },
+    { label: 'Mobiles & Audio', slug: 'electronics' },
     { label: 'Home & Kitchen', slug: 'home-kitchen' },
-    { label: 'Ayurveda & Glow', slug: 'beauty-wellness' },
-    { label: 'Spices & Gourmet', slug: 'spices-gourmet' },
+    { label: 'Bedsheets & Bags', slug: 'fashion' },
+    { label: 'Daily Care & Glow', slug: 'beauty-wellness' },
   ];
 
   return (

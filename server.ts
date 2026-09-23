@@ -44,6 +44,44 @@ function getGeminiClient() {
   return aiClient;
 }
 
+// Inception Labs Mercury 2.5 API Client
+const INCEPTION_API_KEY = process.env.INCEPTION_API_KEY || 'sk_6b1d9a0af79b49c6a81eb9331ea7430a';
+const INCEPTION_API_URL = 'https://api.inceptionlabs.ai/v1/chat/completions';
+
+async function callInceptionChat(
+  messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
+  model = 'mercury-2.5'
+): Promise<string | null> {
+  if (!INCEPTION_API_KEY) return null;
+
+  try {
+    const response = await fetch(INCEPTION_API_URL, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${INCEPTION_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        messages,
+        model,
+      }),
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      console.warn(`Inception API responded with ${response.status}:`, errText);
+      return null;
+    }
+
+    const data: any = await response.json();
+    const content = data?.choices?.[0]?.message?.content;
+    return typeof content === 'string' ? content.trim() : null;
+  } catch (err: any) {
+    console.warn('Inception API network error:', err?.message || err);
+    return null;
+  }
+}
+
 async function startServer() {
   const app = express();
   const PORT = 3000;
@@ -653,17 +691,10 @@ async function startServer() {
     }
   });
 
-  // 11. AI Shopping Assistant (Gemini API)
+  // 11. AI Shopping Assistant (Inception Labs Mercury 2.5 + Gemini Fallback)
   app.post('/api/ai/chat', async (req, res) => {
     try {
       const { message, history } = req.body;
-      const client = getGeminiClient();
-
-      if (!client) {
-        return res.json({
-          reply: `Namaste! I am your ShopKart AI shopping concierge. Currently running in demo assistant mode. How may I assist you with electronics, Indian ethnic wear, tri-ply cookware, or Ayurvedic wellness today?`,
-        });
-      }
 
       // Fetch live product catalog summary to ground AI responses
       const catalog = await db.select({
@@ -674,35 +705,72 @@ async function startServer() {
         mrpPaise: products.mrpPaise,
         rating: products.rating,
         stock: products.stock,
-      }).from(products).limit(10);
+      }).from(products).orderBy(desc(products.reviewCount)).limit(25);
 
       const catalogSummary = catalog.map(p => 
         `- ${p.title} by ${p.brand}: ₹${(p.pricePaise / 100).toLocaleString('en-IN')} (MRP ₹${(p.mrpPaise / 100).toLocaleString('en-IN')}), Rating ${p.rating}★, Stock: ${p.stock}`
       ).join('\n');
 
       const systemInstruction = `You are "Kartik", the friendly, knowledgeable, and polite AI Shopping Concierge at ShopKart — India's premier e-commerce platform.
-You assist Indian shoppers with:
-1. Product queries, specs comparison, and honest recommendations.
-2. Indian sizing guidance (e.g., Kurta chest sizes 38=M, 40=L, 42=XL).
-3. Festival and occasion gifting ideas (Diwali, weddings, housewarming).
-4. Explaining GST, delivery speed, and payment options (Razorpay UPI, RuPay, Cash on Delivery).
+We proudly stock authentic Amazon OG devices (Echo Dot 5th Gen, Fire TV Stick 4K, Kindle Paperwhite, Echo Show 8), Amazon Basics essentials (fast charging cables, kettles, ergonomic chairs), and #1 Amazon Best Sellers across India.
 
-Here is a live sample of products in stock right now:
+You assist shoppers with:
+1. Product queries, specs comparison, and honest recommendations.
+2. Amazon Devices & smart home setup (Alexa commands in Hindi/English, Fire TV 4K, Kindle warm light).
+3. Indian sizing and home essentials guidance.
+4. Explaining GST invoices, Prime fast delivery, and payment options (Razorpay UPI, RuPay, Cash on Delivery).
+
+Here is our live in-stock catalog:
 ${catalogSummary}
 
 Format prices strictly in Indian Rupees (₹) with Indian numbering (e.g. ₹2,999, ₹1,24,999). Keep responses concise, warm, helpful, and scannable with bullet points when comparing options.`;
 
-      const response = await client.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: [
-          { role: 'user', parts: [{ text: `${systemInstruction}\n\nCustomer query: ${message}` }] }
-        ],
-      });
+      // 1. Try Inception Labs mercury-2.5 first
+      const inceptionMessages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [
+        { role: 'system', content: systemInstruction },
+      ];
 
-      const reply = response.text || "I'd be glad to help you find the best products on ShopKart! Please let me know what you are looking for.";
-      res.json({ reply });
+      if (Array.isArray(history)) {
+        for (const h of history) {
+          const role = (h.role === 'model' || h.role === 'assistant' || h.sender === 'bot') ? 'assistant' : 'user';
+          const text = h.parts?.[0]?.text || h.text || '';
+          if (text) {
+            inceptionMessages.push({ role, content: text });
+          }
+        }
+      }
+
+      inceptionMessages.push({ role: 'user', content: message || 'Hello!' });
+
+      const inceptionReply = await callInceptionChat(inceptionMessages, 'mercury-2.5');
+      if (inceptionReply) {
+        return res.json({
+          reply: inceptionReply,
+          model: 'mercury-2.5',
+          provider: 'inceptionlabs',
+        });
+      }
+
+      // 2. Fallback to Gemini if configured
+      const client = getGeminiClient();
+      if (client) {
+        const response = await client.models.generateContent({
+          model: 'gemini-2.5-flash',
+          contents: [
+            { role: 'user', parts: [{ text: `${systemInstruction}\n\nCustomer query: ${message}` }] }
+          ],
+        });
+
+        const reply = response.text || "I'd be glad to help you find the best products on ShopKart! Please let me know what you are looking for.";
+        return res.json({ reply, model: 'gemini-2.5-flash', provider: 'gemini' });
+      }
+
+      res.json({
+        reply: `Namaste! I am your ShopKart AI shopping concierge. How may I assist you with electronics, Indian ethnic wear, tri-ply cookware, or Ayurvedic wellness today?`,
+        model: 'demo',
+      });
     } catch (err: any) {
-      console.error('Gemini chat error:', err);
+      console.error('AI chat error:', err);
       res.json({
         reply: "Namaste! I am experiencing a brief connection delay, but I'm here to help you shop! You can browse our featured Indian ethnic wear, boAt & Noise audio gadgets, and tri-ply cookware above.",
       });

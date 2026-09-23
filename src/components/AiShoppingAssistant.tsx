@@ -102,7 +102,7 @@ export const AiShoppingAssistant: React.FC = () => {
               <div className="flex items-center gap-1.5">
                 <h3 className="text-sm font-black font-sans">Kartik AI</h3>
                 <span className="bg-white/20 text-[10px] font-bold px-1.5 py-0.2 rounded-full text-amber-100">
-                  Powered by Gemini
+                  Powered by Mercury 2.5
                 </span>
               </div>
               <p className="text-[11px] text-amber-100">

@@ -36,11 +36,12 @@ export const ProductListing: React.FC<ProductListingProps> = ({ products }) => {
   // Categories list
   const categoryTabs = [
     { slug: 'all', name: 'All Products' },
-    { slug: 'electronics', name: 'Mobiles & Tech' },
-    { slug: 'fashion', name: 'Ethnic Wear' },
+    { slug: 'amazon-devices', name: 'Echo & Fire TV' },
+    { slug: 'amazon-basics', name: 'Amazon Basics' },
+    { slug: 'electronics', name: 'Mobiles & Audio' },
     { slug: 'home-kitchen', name: 'Home & Kitchen' },
-    { slug: 'beauty-wellness', name: 'Ayurveda & Glow' },
-    { slug: 'spices-gourmet', name: 'Artisanal Spices' },
+    { slug: 'fashion', name: 'Bedsheets & Bags' },
+    { slug: 'beauty-wellness', name: 'Daily Care & Wellness' },
   ];
 
   const toggleBrand = (brand: string) => {
@@ -69,6 +70,8 @@ export const ProductListing: React.FC<ProductListingProps> = ({ products }) => {
           'home-kitchen': 3,
           'beauty-wellness': 4,
           'spices-gourmet': 5,
+          'amazon-devices': 6,
+          'amazon-basics': 7,
         };
         if (p.categoryId !== catMap[selectedCategory]) return false;
       }

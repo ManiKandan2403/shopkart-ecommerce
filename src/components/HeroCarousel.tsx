@@ -21,14 +21,14 @@ export const HeroCarousel: React.FC = () => {
   const slides: Slide[] = [
     {
       id: 1,
-      tag: '🔥 MEGA FESTIVE BONANZA',
-      headline: 'The Great Indian Tech & Audio Carnival',
-      subheadline: 'Up to 65% off on Noise AMOLED Smartwatches, boAt ANC Earbuds & 5G Smartphones. Inclusive of 18% GST.',
-      ctaText: 'Explore Mobiles & Tech',
-      categorySlug: 'electronics',
-      badge: 'Starting at ₹1,799',
-      bgGradient: 'from-amber-950 via-orange-900 to-stone-900',
-      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1000&auto=format&fit=crop&q=80',
+      tag: '⚡ AMAZON OG FESTIVAL',
+      headline: 'Echo Dot, Fire TV Stick 4K & Kindle Paperwhite',
+      subheadline: 'Up to 50% off on authentic Amazon smart home devices, Alexa Voice Remotes, and Amazon Basics 100W fast chargers. Next-day Prime delivery.',
+      ctaText: 'Shop Amazon Devices',
+      categorySlug: 'amazon-devices',
+      badge: 'Starts at ₹399',
+      bgGradient: 'from-[#0f172a] via-[#1e293b] to-[#0f172a]',
+      image: 'https://images.unsplash.com/photo-1543512214-318c7553f230?w=1000&auto=format&fit=crop&q=80',
     },
     {
       id: 2,

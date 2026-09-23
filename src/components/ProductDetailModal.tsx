@@ -221,9 +221,22 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
             {/* Right: Product Details & Actions */}
             <div className="lg:col-span-6 space-y-5">
               <div>
-                <span className="text-xs font-bold text-orange-600 uppercase tracking-widest block mb-1">
-                  {product.brand}
-                </span>
+                <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                  <span className="text-xs font-bold text-orange-600 uppercase tracking-widest">
+                    {product.brand}
+                  </span>
+                  {(product.brand === 'Amazon' || product.brand === 'Amazon Basics') ? (
+                    <span className="bg-[#232f3e] text-white text-[11px] font-bold px-2 py-0.5 rounded-sm flex items-center gap-1 shadow-xs border-l-2 border-amber-400">
+                      <span>Amazon's</span>
+                      <span className="text-amber-400 font-black">Choice</span>
+                    </span>
+                  ) : product.reviewCount > 45000 ? (
+                    <span className="bg-amber-500 text-neutral-950 text-[11px] font-black px-2 py-0.5 rounded-sm shadow-xs">
+                      #1 Best Seller
+                    </span>
+                  ) : null}
+                </div>
+
                 <h1 className="text-xl sm:text-2xl font-black text-neutral-900 leading-snug font-sans">
                   {product.title}
                 </h1>

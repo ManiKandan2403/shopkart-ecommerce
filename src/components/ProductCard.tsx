@@ -58,15 +58,26 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         {/* Badges */}
         <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 items-start z-10">
+          {(product.brand === 'Amazon' || product.brand === 'Amazon Basics') ? (
+            <span className="bg-[#232f3e] text-white text-[10px] font-bold px-2 py-0.5 rounded-sm flex items-center gap-1 shadow-xs border-l-2 border-amber-400 tracking-wide">
+              <span>Amazon's</span>
+              <span className="text-amber-400 font-black">Choice</span>
+            </span>
+          ) : product.reviewCount > 45000 ? (
+            <span className="bg-amber-500 text-neutral-950 text-[10px] font-black px-2 py-0.5 rounded-sm shadow-xs">
+              #1 Best Seller
+            </span>
+          ) : null}
+
           {discountPercent > 0 && (
             <span className="bg-rose-600 text-white text-[11px] font-black px-2 py-0.5 rounded-md shadow-xs">
               {discountPercent}% OFF
             </span>
           )}
           {product.isFlashSale && (
-            <span className="bg-amber-500 text-neutral-950 text-[10px] font-black px-2 py-0.5 rounded-md flex items-center gap-0.5 shadow-xs">
+            <span className="bg-amber-400 text-neutral-950 text-[10px] font-black px-2 py-0.5 rounded-md flex items-center gap-0.5 shadow-xs">
               <Zap className="w-3 h-3 fill-neutral-950" />
-              FLASH DEAL
+              LIMITED TIME DEAL
             </span>
           )}
         </div>
@@ -126,6 +137,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             )}
           </div>
           <p className="text-[10px] text-neutral-500">Inclusive of all taxes (GST {product.gstRate}%)</p>
+
+          {/* Prime & Next-Day Delivery Tag */}
+          <div className="flex items-center gap-1.5 mt-1 text-[11px]">
+            <span className="font-black italic text-sky-600 tracking-tight text-xs">prime</span>
+            <span className="text-neutral-600 text-[11px]">
+              FREE delivery <strong className="text-neutral-900 font-semibold">Tomorrow</strong>
+            </span>
+          </div>
 
           {/* Quick Add Button */}
           <button
